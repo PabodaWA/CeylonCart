@@ -31,6 +31,12 @@
 $ npm install
 ```
 
+The Prisma client is generated during installation. To regenerate it after changing the schema, run:
+
+```bash
+$ npm run prisma:generate
+```
+
 ## Compile and run the project
 
 ```bash
