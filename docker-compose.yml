@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ceyloncart-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ceyloncart_user
+      POSTGRES_PASSWORD: Paboda123
+      POSTGRES_DB: ceyloncart
+    ports:
+      - "5432:5432"
+    volumes:
+      - ceyloncart_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ceyloncart_user -d ceyloncart"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ceyloncart_pgdata:
