@@ -1,4 +1,4 @@
-
+import { NotFoundException } from '@nestjs/common';
 import {
   Injectable,
   ConflictException,
@@ -44,5 +44,24 @@ export class UsersService {
       message: 'User registered successfully',
       user,
     };
+  }
+
+  async getProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        createdAt: true,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
   }
 }
